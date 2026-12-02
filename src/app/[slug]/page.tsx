@@ -41,7 +41,6 @@ export default async function GalleryPage({
       title={gallery.title}
       eyebrow={gallery.category ?? "Fashion"}
       photos={gallery.photos}
-      headerImage={slug === "editorial"}
     />
   );
 }
