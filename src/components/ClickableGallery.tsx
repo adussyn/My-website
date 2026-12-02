@@ -97,14 +97,14 @@ export default function ClickableGallery({
             type="button"
             onClick={() => setOpen(i)}
             aria-label={`View ${altFor(photo, i)} larger`}
-            className="mb-3 block w-full cursor-zoom-in break-inside-avoid overflow-hidden sm:mb-4"
+            className="mb-2 block w-full cursor-zoom-in break-inside-avoid overflow-hidden sm:mb-4"
           >
             <SanityImage
               src={photo.src}
               alt={altFor(photo, i)}
               width={photo.width}
               height={photo.height}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
               className="h-auto w-full object-cover transition-opacity duration-300 hover:opacity-90"
             />
           </button>

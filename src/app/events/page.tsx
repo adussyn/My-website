@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
+import BackLink from "@/components/BackLink";
 import SanityImage from "@/components/SanityImage";
 import { getEventGalleries } from "@/sanity/queries";
 
@@ -18,6 +19,7 @@ export default async function Events() {
   return (
     <div className="min-h-dvh bg-black">
       <Header active="Portfolios" />
+      <BackLink />
 
       <div className="px-6 pb-10 pt-14 text-center sm:pt-20">
         <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/50">

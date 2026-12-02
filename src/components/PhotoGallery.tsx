@@ -1,5 +1,7 @@
 import Header from "@/components/Header";
 import ClickableGallery from "@/components/ClickableGallery";
+import BackLink from "@/components/BackLink";
+import BackToTop from "@/components/BackToTop";
 import SanityImage from "@/components/SanityImage";
 import type { SanityPhoto } from "@/sanity/queries";
 
@@ -7,10 +9,14 @@ export default function PhotoGallery({
   title,
   eyebrow = "Fashion",
   photos,
+  backHref = "/portfolios",
+  backLabel = "Back to Portfolios",
 }: {
   title: string;
   eyebrow?: string;
   photos: SanityPhoto[];
+  backHref?: string;
+  backLabel?: string;
 }) {
   const hero = photos[0];
   // Crop the big header picture around the focus point set in the studio.
@@ -19,6 +25,7 @@ export default function PhotoGallery({
   return (
     <div className="min-h-dvh bg-black">
       <Header active="Portfolios" />
+      <BackLink href={backHref} label={backLabel} />
 
       {/* Hero */}
       <div className="relative h-[70vh] w-full overflow-hidden">
@@ -48,8 +55,10 @@ export default function PhotoGallery({
       <ClickableGallery
         photos={photos}
         label={title}
-        className="columns-1 gap-3 px-3 py-12 sm:columns-2 sm:gap-4 sm:px-4 sm:py-16 lg:columns-3 xl:columns-4"
+        className="columns-2 gap-2 px-2 py-8 sm:gap-4 sm:px-4 sm:py-16 md:columns-3 xl:columns-4"
       />
+
+      <BackToTop />
 
       {/* Contact CTA */}
       <div className="border-t border-white/10 bg-neutral-900 py-16 text-center">

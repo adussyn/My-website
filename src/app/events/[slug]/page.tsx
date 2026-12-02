@@ -34,5 +34,13 @@ export default async function EventShow({
   const show = await getGallery("event", slug);
   if (!show || show.photos.length === 0) notFound();
 
-  return <PhotoGallery title={show.title} eyebrow="Events" photos={show.photos} />;
+  return (
+    <PhotoGallery
+      title={show.title}
+      eyebrow="Events"
+      photos={show.photos}
+      backHref="/events"
+      backLabel="Back to Events"
+    />
+  );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
+import BackLink from "@/components/BackLink";
+import BackToTop from "@/components/BackToTop";
 import ClickableGallery from "@/components/ClickableGallery";
 import ContactSection from "@/components/ContactSection";
 import SanityImage from "@/components/SanityImage";
@@ -27,6 +29,7 @@ export default async function Wedding() {
   return (
     <div className="min-h-dvh bg-black">
       <Header />
+      <BackLink />
 
       {/* Hero */}
       <div className="relative h-[92vh] w-full overflow-hidden">
@@ -100,8 +103,10 @@ export default async function Wedding() {
       <ClickableGallery
         photos={photos}
         label="Wedding"
-        className="columns-1 gap-3 px-3 pb-20 sm:columns-2 sm:gap-4 sm:px-4 lg:columns-3 xl:columns-4"
+        className="columns-2 gap-2 px-2 pb-20 sm:gap-4 sm:px-4 md:columns-3 xl:columns-4"
       />
+
+      <BackToTop />
 
       {/* Secure your date CTA */}
       <div className="border-t border-white/10 bg-neutral-900 py-16 text-center">
