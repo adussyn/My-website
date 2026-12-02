@@ -33,8 +33,9 @@ Some web addresses are taken by other pages (`about`, `contact`, `events`,
 
 | Part | Where it comes from |
 | --- | --- |
-| Portfolio galleries, Events and their photos | Sanity (edit in `/studio`) |
-| Wedding page, Home page collage | Files in `public/` and the code |
+| Portfolio galleries, Events and their photos | Sanity (edit in `/studio`, **Galleries**) |
+| Wedding page photos and couple names | Sanity (edit in `/studio`, **Wedding page**) |
+| Wedding page text, Home page collage | Files in `public/` and the code |
 | About and Contact text | The code (`src/app/about`, `src/app/contact`) |
 | Social links | `src/components/socials.ts` |
 

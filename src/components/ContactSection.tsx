@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import SanityImage from "@/components/SanityImage";
 import { socials } from "@/components/socials";
 
 function Field({
@@ -78,7 +79,11 @@ export default function ContactSection({
   return (
     <section id="contact" className="relative overflow-hidden border-t border-white/10">
       <div className="absolute inset-0">
-        <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
+        {image.startsWith("http") ? (
+          <SanityImage src={image} alt="" fill sizes="100vw" className="object-cover" />
+        ) : (
+          <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
+        )}
         <div className="absolute inset-0 bg-black/60" />
       </div>
 

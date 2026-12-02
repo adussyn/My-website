@@ -61,3 +61,26 @@ export function getGallery(
     { kind, slug }
   );
 }
+
+export type WeddingPageData = {
+  hero: SanityPhoto | null;
+  standsFor: SanityPhoto | null;
+  contact: SanityPhoto | null;
+  photos: SanityPhoto[];
+  couples: { names: string; photo: SanityPhoto }[];
+};
+
+export function getWeddingPage(): Promise<WeddingPageData | null> {
+  return client.fetch(
+    `*[_id == "weddingPage"][0] {
+      "hero": heroImage${photoFields},
+      "standsFor": standsForImage${photoFields},
+      "contact": contactImage${photoFields},
+      "photos": photos[defined(asset)]${photoFields},
+      "couples": couples[defined(photo.asset)]{
+        names,
+        "photo": photo${photoFields}
+      }
+    }`
+  );
+}
