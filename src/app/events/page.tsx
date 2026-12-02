@@ -1,26 +1,59 @@
-import PhotoGallery, { type GalleryPhoto } from "@/components/PhotoGallery";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import Header from "@/components/Header";
+import { eventShows } from "./shows";
 
-const photos: GalleryPhoto[] = [
-  { file: "events-01", width: 1500, height: 1000, alt: "William Fan" },
-  { file: "events-02", width: 1500, height: 1000, alt: "Perfect Runway" },
-  { file: "events-03", width: 1500, height: 1000, alt: "Fahmoda Fashion Show 2023  (THE NEW PERSPECTIVE)" },
-  { file: "events-04", width: 1500, height: 1200, alt: "Perfect Runway Red Carpet" },
-  { file: "events-05", width: 1500, height: 1000, alt: "Kati Schön & Patrizia Pepe/ Düsseldorf" },
-  { file: "events-06", width: 1500, height: 2250, alt: "Rebekka Ruétz HW23" },
-  { file: "events-07", width: 1500, height: 1000, alt: "Max&Co" },
-  { file: "events-08", width: 1500, height: 1000, alt: "Kadewe" },
-  { file: "events-09", width: 1500, height: 1000, alt: "Danny Reinke spring/summer 23" },
-  { file: "events-10", width: 1500, height: 1000, alt: "GOP Fashion Stage" },
-];
+export const metadata: Metadata = {
+  title: "Events | Yassyn Nizeyimana",
+  description:
+    "Fashion shows and events photographed by Yassyn Nizeyimana: runway, red carpet and backstage.",
+};
 
-export default function Page() {
+export default function Events() {
   return (
-    <PhotoGallery
-      title="Events"
-      eyebrow="Fashion"
-      folder="events-photos"
-      photos={photos}
-      heroPosition="object-center"
-    />
+    <div className="min-h-dvh bg-black">
+      <Header active="Portfolios" />
+
+      <div className="px-6 pb-10 pt-14 text-center sm:pt-20">
+        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-white/50">
+          Fashion
+        </p>
+        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl uppercase tracking-[0.06em] text-white sm:text-4xl">
+          Events
+        </h1>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        {eventShows.map((show, i) => {
+          const cover = show.photos[0];
+          return (
+            <Link
+              key={show.slug}
+              href={`/events/${show.slug}`}
+              className="group relative aspect-4/5 overflow-hidden"
+            >
+              <Image
+                src={`/events-photos/${show.slug}/${cover.file}.webp`}
+                alt={show.title}
+                fill
+                priority={i < 4}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/50" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+                <h2 className="font-[family-name:var(--font-display)] text-xl uppercase tracking-[0.08em] text-white sm:text-2xl">
+                  {show.title}
+                </h2>
+                <p className="mt-3 text-[11px] uppercase tracking-[0.25em] text-white/70">
+                  {show.photos.length} photos
+                </p>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
   );
 }
