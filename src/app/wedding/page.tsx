@@ -1,14 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 
 function Field({
   label,
+  name,
   type = "text",
   required = true,
 }: {
   label: string;
+  name: string;
   type?: string;
   required?: boolean;
 }) {
@@ -23,6 +26,7 @@ function Field({
         )}
       </span>
       <input
+        name={name}
         type={type}
         required={required}
         className="mt-2 w-full rounded-md border border-white/40 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-white focus:outline-none"
@@ -85,6 +89,38 @@ const couples = [
 ];
 
 export default function Wedding() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus("sending");
+    setErrorMessage("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error ?? "Something went wrong.");
+      }
+      form.reset();
+      setStatus("sent");
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please email Adussyn@gmail.com directly."
+      );
+      setStatus("error");
+    }
+  }
+
   return (
     <div className="min-h-dvh bg-black">
       <Header />
@@ -218,36 +254,54 @@ export default function Wedding() {
         </div>
 
         <div className="relative grid grid-cols-1 gap-16 px-6 py-20 sm:py-28 lg:grid-cols-2 lg:gap-8 lg:px-16">
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="space-y-6"
-          >
+          <form onSubmit={handleSubmit} className="space-y-6">
             <h3 className="text-sm uppercase tracking-[0.2em] text-white">
               Name
             </h3>
+            {/* Honeypot: hidden from people, filled in by bots */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="hidden"
+            />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="First Name" />
-              <Field label="Last Name" />
+              <Field label="First Name" name="firstName" />
+              <Field label="Last Name" name="lastName" />
             </div>
-            <Field label="Email" type="email" />
-            <Field label="Phone" type="tel" />
-            <Field label="Wedding Date" type="date" />
-            <Field label="Wedding Venue, City, State" />
+            <Field label="Email" name="email" type="email" />
+            <Field label="Phone" name="phone" type="tel" />
+            <Field label="Wedding Date" name="weddingDate" type="date" />
+            <Field label="Wedding Venue, City, State" name="venue" />
             <label className="block">
               <span className="text-xs uppercase tracking-[0.15em] text-white/80">
                 Leave a message
               </span>
               <textarea
+                name="message"
                 rows={5}
                 className="mt-2 w-full rounded-md border border-white/40 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-white focus:outline-none"
               />
             </label>
             <button
               type="submit"
-              className="rounded-full border border-white px-8 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
+              disabled={status === "sending"}
+              className="rounded-full border border-white px-8 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Send
+              {status === "sending" ? "Sending…" : "Send"}
             </button>
+            <p role="status" aria-live="polite" className="text-sm">
+              {status === "sent" && (
+                <span className="text-white">
+                  Thank you! Your message was sent. I&apos;ll be in touch soon.
+                </span>
+              )}
+              {status === "error" && (
+                <span className="text-red-400">{errorMessage}</span>
+              )}
+            </p>
           </form>
 
           <div className="flex flex-col items-center justify-center text-center">
