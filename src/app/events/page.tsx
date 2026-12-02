@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
-import { eventShows } from "./shows";
+import SanityImage from "@/components/SanityImage";
+import { getEventGalleries } from "@/sanity/queries";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Events | Yassyn Nizeyimana",
@@ -10,7 +12,9 @@ export const metadata: Metadata = {
     "Fashion shows and events photographed by Yassyn Nizeyimana: runway, red carpet and backstage.",
 };
 
-export default function Events() {
+export default async function Events() {
+  const shows = (await getEventGalleries()).filter((s) => s.photos.length > 0);
+
   return (
     <div className="min-h-dvh bg-black">
       <Header active="Portfolios" />
@@ -25,34 +29,31 @@ export default function Events() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        {eventShows.map((show, i) => {
-          const cover = show.photos[0];
-          return (
-            <Link
-              key={show.slug}
-              href={`/events/${show.slug}`}
-              className="group relative aspect-4/5 overflow-hidden"
-            >
-              <Image
-                src={`/events-photos/${show.slug}/${cover.file}.webp`}
-                alt={show.title}
-                fill
-                priority={i < 4}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/50" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-                <h2 className="font-[family-name:var(--font-display)] text-xl uppercase tracking-[0.08em] text-white sm:text-2xl">
-                  {show.title}
-                </h2>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.25em] text-white/70">
-                  {show.photos.length} photos
-                </p>
-              </div>
-            </Link>
-          );
-        })}
+        {shows.map((show, i) => (
+          <Link
+            key={show.slug}
+            href={`/events/${show.slug}`}
+            className="group relative aspect-4/5 overflow-hidden"
+          >
+            <SanityImage
+              src={show.photos[0].src}
+              alt={show.title}
+              fill
+              priority={i < 4}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/50" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+              <h2 className="font-[family-name:var(--font-display)] text-xl uppercase tracking-[0.08em] text-white sm:text-2xl">
+                {show.title}
+              </h2>
+              <p className="mt-3 text-[11px] uppercase tracking-[0.25em] text-white/70">
+                {show.photos.length} photos
+              </p>
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PhotoGallery from "@/components/PhotoGallery";
-import { eventShows } from "../shows";
+import { getEventGalleries, getGallery } from "@/sanity/queries";
 
-export const dynamicParams = false;
+export const revalidate = 60;
 
-export function generateStaticParams() {
-  return eventShows.map((show) => ({ slug: show.slug }));
+export async function generateStaticParams() {
+  const shows = await getEventGalleries();
+  return shows.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
@@ -15,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const show = eventShows.find((s) => s.slug === slug);
+  const show = await getGallery("event", slug);
   return show
     ? {
         title: `${show.title} | Events | Yassyn Nizeyimana`,
@@ -30,16 +31,8 @@ export default async function EventShow({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const show = eventShows.find((s) => s.slug === slug);
-  if (!show) notFound();
+  const show = await getGallery("event", slug);
+  if (!show || show.photos.length === 0) notFound();
 
-  return (
-    <PhotoGallery
-      title={show.title}
-      eyebrow="Events"
-      folder={`events-photos/${show.slug}`}
-      photos={show.photos}
-      heroPosition="object-center"
-    />
-  );
+  return <PhotoGallery title={show.title} eyebrow="Events" photos={show.photos} />;
 }
