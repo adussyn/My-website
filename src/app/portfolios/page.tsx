@@ -17,7 +17,7 @@ const tiles: Array<{
 }> = [
   { title: "Editorial", category: "Fashion", photo: "photo-01.webp", href: "/editorial" },
   { title: "Campaign", category: "Fashion", photo: "photo-05.webp", href: "#" },
-  { title: "Street Style", category: "Fashion", photo: "photo-09.webp", href: "#" },
+  { title: "Street Style", category: "Fashion", photo: "photo-09.webp", href: "/streetstyle" },
   { title: "Sport", category: "Fashion", photo: "photo-16.webp", href: "#" },
   { title: "Events", category: "Fashion", photo: "photo-08.webp", href: "#" },
   { title: "Wedding", category: "Weddings", photo: "photo-02.webp", href: "/wedding" },
