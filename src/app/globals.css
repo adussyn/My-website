@@ -38,19 +38,3 @@ body {
     animation: none;
   }
 }
-
-/* Slow zoom used by the gallery header slideshow. */
-@keyframes slow-zoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slideshow-zoom {
-    animation: none !important;
-  }
-}
