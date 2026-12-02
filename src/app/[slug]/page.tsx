@@ -27,6 +27,11 @@ export async function generateMetadata({
     : {};
 }
 
+// Galleries that have a header video in public/header-videos/<slug>.mp4.
+const headerVideos: Record<string, string> = {
+  streetstyle: "/header-videos/streetstyle.mp4",
+};
+
 export default async function GalleryPage({
   params,
 }: {
@@ -41,6 +46,7 @@ export default async function GalleryPage({
       title={gallery.title}
       eyebrow={gallery.category ?? "Fashion"}
       photos={gallery.photos}
+      headerVideo={headerVideos[slug]}
     />
   );
 }

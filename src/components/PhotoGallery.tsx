@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import ClickableGallery from "@/components/ClickableGallery";
 import BackLink from "@/components/BackLink";
 import BackToTop from "@/components/BackToTop";
+import HeaderSlideshow from "@/components/HeaderSlideshow";
 import SanityImage from "@/components/SanityImage";
 import type { SanityPhoto } from "@/sanity/queries";
 
@@ -11,16 +12,17 @@ export default function PhotoGallery({
   photos,
   backHref = "/portfolios",
   backLabel = "Back to Portfolios",
+  headerVideo,
 }: {
   title: string;
   eyebrow?: string;
   photos: SanityPhoto[];
   backHref?: string;
   backLabel?: string;
+  // Optional video file that plays in the big header instead of the slideshow.
+  headerVideo?: string;
 }) {
   const hero = photos[0];
-  // Crop the big header picture around the focus point set in the studio.
-  const heroPosition = `${(hero?.focusX ?? 0.5) * 100}% ${(hero?.focusY ?? 0.5) * 100}%`;
 
   return (
     <div className="min-h-dvh bg-black">
@@ -29,15 +31,32 @@ export default function PhotoGallery({
 
       {/* Hero */}
       <div className="relative h-[70vh] w-full overflow-hidden">
-        {hero && (
-          <SanityImage
-            src={hero.src}
-            alt={hero.alt || `${title} photography by Yassyn Nizeyimana`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: heroPosition }}
+        {headerVideo ? (
+          <>
+            {/* The first photo shows while the video loads. */}
+            <SanityImage
+              src={hero.src}
+              alt={hero.alt || `${title} photography by Yassyn Nizeyimana`}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+            <video
+              src={headerVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden
+              className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+            />
+          </>
+        ) : (
+          <HeaderSlideshow
+            photos={photos}
+            alt={hero?.alt || `${title} photography by Yassyn Nizeyimana`}
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
