@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
+import ClickableGallery from "@/components/ClickableGallery";
 import ContactSection from "@/components/ContactSection";
 import SanityImage from "@/components/SanityImage";
 import { getWeddingPage, type SanityPhoto } from "@/sanity/queries";
@@ -95,24 +96,12 @@ export default async function Wedding() {
         </p>
       </div>
 
-      {/* Masonry gallery */}
-      <div className="columns-1 gap-3 px-3 pb-20 sm:columns-2 sm:gap-4 sm:px-4 lg:columns-3 xl:columns-4">
-        {photos.map((photo, i) => (
-          <div
-            key={`${photo.src}-${i}`}
-            className="mb-3 break-inside-avoid overflow-hidden sm:mb-4"
-          >
-            <SanityImage
-              src={photo.src}
-              alt={photo.alt || `Wedding photo ${i + 1}`}
-              width={photo.width}
-              height={photo.height}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="h-auto w-full object-cover"
-            />
-          </div>
-        ))}
-      </div>
+      {/* Masonry gallery: click a photo to view it large */}
+      <ClickableGallery
+        photos={photos}
+        label="Wedding"
+        className="columns-1 gap-3 px-3 pb-20 sm:columns-2 sm:gap-4 sm:px-4 lg:columns-3 xl:columns-4"
+      />
 
       {/* Secure your date CTA */}
       <div className="border-t border-white/10 bg-neutral-900 py-16 text-center">

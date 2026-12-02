@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import ClickableGallery from "@/components/ClickableGallery";
 import SanityImage from "@/components/SanityImage";
 import type { SanityPhoto } from "@/sanity/queries";
 
@@ -43,24 +44,12 @@ export default function PhotoGallery({
         </div>
       </div>
 
-      {/* Masonry gallery */}
-      <div className="columns-1 gap-3 px-3 py-12 sm:columns-2 sm:gap-4 sm:px-4 sm:py-16 lg:columns-3 xl:columns-4">
-        {photos.map((photo, i) => (
-          <div
-            key={`${photo.src}-${i}`}
-            className="mb-3 break-inside-avoid overflow-hidden sm:mb-4"
-          >
-            <SanityImage
-              src={photo.src}
-              alt={photo.alt || `${title} photo ${i + 1}`}
-              width={photo.width}
-              height={photo.height}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="h-auto w-full object-cover"
-            />
-          </div>
-        ))}
-      </div>
+      {/* Masonry gallery: click a photo to view it large */}
+      <ClickableGallery
+        photos={photos}
+        label={title}
+        className="columns-1 gap-3 px-3 py-12 sm:columns-2 sm:gap-4 sm:px-4 sm:py-16 lg:columns-3 xl:columns-4"
+      />
 
       {/* Contact CTA */}
       <div className="border-t border-white/10 bg-neutral-900 py-16 text-center">
