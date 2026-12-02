@@ -4,10 +4,8 @@ import { socials, type Social } from "./socials";
 
 const navItems = [
   { label: "Portfolios", href: "/portfolios" },
-  { label: "Motion", href: "#" },
-  { label: "Education", href: "#" },
-  { label: "About", href: "#" },
-  { label: "Contact", href: "#" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 function SocialIcon({ label, href, path }: Social) {

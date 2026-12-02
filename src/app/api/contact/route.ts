@@ -44,7 +44,12 @@ export async function POST(request: Request) {
     data[key] = typeof value === "string" ? value.trim().slice(0, 5000) : "";
   }
 
-  if (!data.firstName || !data.lastName || !data.phone || !data.venue) {
+  // Wedding inquiries carry a venue; general messages carry free text.
+  const isWedding = Boolean(data.venue || data.weddingDate);
+  const complete = isWedding
+    ? data.phone && data.venue
+    : data.message;
+  if (!data.firstName || !data.lastName || !complete) {
     return Response.json({ error: "Please fill in all required fields." }, { status: 400 });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
@@ -68,7 +73,7 @@ export async function POST(request: Request) {
       from: FROM_EMAIL,
       to: [TO_EMAIL],
       reply_to: data.email,
-      subject: `Wedding inquiry from ${data.firstName} ${data.lastName}`.replace(/[\r\n]/g, " "),
+      subject: `${isWedding ? "Wedding inquiry" : "Website message"} from ${data.firstName} ${data.lastName}`.replace(/[\r\n]/g, " "),
       html: rows,
     }),
   });
